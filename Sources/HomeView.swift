@@ -50,6 +50,7 @@ struct HomeView: View {
                 }
             }
             .navigationDestination(for: Route.self) { destination($0) }
+            .onChange(of: path) { searching = false }
         }
         .onAppear { if !seenGuide { showGuide = true } }
         .sheet(isPresented: $showGuide, onDismiss: { seenGuide = true }) {

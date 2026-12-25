@@ -12,6 +12,7 @@ final class BrachaUITests: XCTestCase {
     }
 
     private func shot(_ name: String) {
+        sleep(1) // let transitions settle before the picture and the audit
         let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         a.name = name
         a.lifetime = .keepAlways
